@@ -72,6 +72,54 @@
   .missnote{display:block;font-size:13.5px;color:var(--pencil);margin-top:4px}
   .msg.next{width:100%;font-size:14px;color:var(--pencil)}
 
+  /* ---------- vocabulary check after each tree ---------- */
+  .vq{width:100%;max-width:780px;margin:0 auto;outline:none}
+  .vq-tag{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6D3BB5;text-align:center}
+  .vq-q{font-size:20px;font-weight:700;color:var(--ink);text-align:center;margin:4px 0 12px;line-height:1.45}
+  .vq-q sup,.vq-opt sup,.vsum sup,.vq-why sup,.rule-card sup{line-height:0;font-size:.68em}
+  .vq-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .vq-opt{font-family:var(--num);font-size:19px;color:var(--ink);text-align:left;display:flex;align-items:center;gap:12px;
+    background:#fff;border:1.5px solid #B9C2CC;border-radius:10px;padding:10px 14px;cursor:pointer;transition:border-color .15s,background .15s}
+  .vq-opt:hover{border-color:var(--ink);background:var(--soft)}
+  .vq-opt:focus-visible{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,104,196,.15)}
+  .vq-opt .k{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft);border:1px solid var(--line);
+    font-family:var(--ui);font-size:13px;font-weight:700;color:var(--pencil);display:flex;align-items:center;justify-content:center}
+  .vq-opt.no{border-color:var(--red);color:var(--red);background:#FDF3F2;cursor:default;opacity:.75;text-decoration:line-through}
+  .vq-opt.no .k{border-color:var(--red);color:var(--red);background:#fff}
+  .vq-why{min-height:22px;font-size:15px;line-height:1.5;text-align:center;margin:10px 0 0;color:var(--pencil)}
+  .vq-why.error{color:var(--red)}
+  .vq-ok{font-size:15px;line-height:1.5;color:var(--green);text-align:center;margin:0}
+  .vsum{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;width:100%}
+  .vsum > div{border:1px solid var(--line);border-radius:10px;padding:8px 16px;text-align:center;background:#fff}
+  .vsum > div > span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--pencil)}
+  .vsum b{display:block;font-family:var(--num);font-size:22px;color:var(--ink);margin-top:2px}
+  .vsum .p{color:var(--blue)}
+
+  /* ---------- divisibility-rule panel (after 3 wrong first-box guesses) ---------- */
+  .rule-scrim{position:fixed;inset:0;z-index:200;background:rgba(22,26,30,.5);display:none;align-items:center;justify-content:center;padding:20px}
+  .rule-scrim.open{display:flex}
+  .rule-card{background:#fff;border-radius:14px;width:100%;max-width:580px;max-height:calc(100vh - 40px);overflow:auto;
+    padding:24px 26px 22px;box-shadow:0 18px 48px rgba(0,0,0,.25);outline:none}
+  .rule-card h2{font-family:var(--ui);font-size:23px;margin:0 0 6px;color:var(--ink)}
+  .rule-sub{font-size:15px;line-height:1.55;color:var(--pencil);margin:0 0 16px}
+  .rule-sub b{color:var(--ink)}
+  .rule-row{display:grid;grid-template-columns:50px 1fr 30px;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+  .rule-row.works{border-color:var(--green);background:#E8F5EE}
+  .rule-row.next{border-color:var(--blue);background:#EEF4FC}
+  .rule-p{width:50px;height:50px;border-radius:10px;background:var(--soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;
+    font-family:var(--num);font-size:24px;font-weight:700;color:var(--ink)}
+  .rule-row.works .rule-p{background:#fff;border-color:var(--green);color:var(--green)}
+  .rule-txt{font-size:14px;line-height:1.5;color:var(--pencil)}
+  .rule-txt b{display:block;font-family:var(--num);font-size:17px;color:var(--ink);margin-top:2px}
+  .rule-mark{font-size:22px;font-weight:700;text-align:center}
+  .rule-mark.y{color:var(--green)}
+  .rule-mark.n{color:#B0B7BF}
+  .rule-foot{font-size:15px;line-height:1.55;color:var(--ink);margin:12px 0 16px}
+  .rule-track{height:5px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .rule-fill{height:100%;width:0;background:var(--blue)}
+  .rule-btn{font-family:var(--ui);font-size:15px;font-weight:700;width:100%;background:var(--blue);color:#fff;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+  .rule-btn:disabled{background:#C9D2DC;color:#4A535C;cursor:default}
+
   .actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 32px;border-top:1px solid var(--line);background:var(--soft)}
   button.primary{font-family:var(--ui);font-size:15px;font-weight:700;background:var(--blue);color:#fff;
     border:0;border-radius:8px;padding:11px 20px;cursor:pointer;transition:transform .1s}
@@ -172,6 +220,7 @@
   .sub-note{font-size:14px;color:var(--pencil);margin:0 0 20px;line-height:1.6}
   .name-warning{font-size:13px;line-height:1.65;color:#4A535C;background:#FFF8DC;border-radius:6px;padding:11px 13px;margin-bottom:18px}
   .name-warning b{color:var(--ink)}
+  .field input.code-input{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;letter-spacing:.2em;text-transform:uppercase;max-width:260px}
   .field{margin-bottom:15px}
   .field label{font-size:13px;color:var(--pencil);display:block;margin-bottom:6px}
   .field label .step-num{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;margin-right:8px;
@@ -197,7 +246,7 @@
     border:1px solid rgba(22,26,30,.3);border-radius:8px;padding:10px 18px;cursor:pointer}
   .keep-btn:hover{border-color:var(--ink)}
   .work-head{font-family:var(--ui);font-weight:700;font-size:20px;margin:4px 0 12px}
-  .recap{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+  .recap{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
   .recap > div{border:1px solid rgba(22,26,30,.13);border-radius:8px;padding:10px 12px;font-size:12px;color:var(--pencil)}
   .recap b{display:block;font-family:var(--num);font-weight:700;font-size:26px;color:var(--ink);line-height:1.25}
   .log{margin-top:14px;border-top:1px solid rgba(22,26,30,.12)}
@@ -229,6 +278,11 @@
     #lcm .l-chip{min-width:38px;height:38px;font-size:19px}
     #lcm .l-gcell{min-width:38px;height:38px}
     #lcm .l-card{padding:14px}
+    .vq-opts{grid-template-columns:1fr}
+    .vq-q{font-size:18px}
+    .rule-card{padding:18px 16px}
+    .rule-row{grid-template-columns:42px 1fr 24px;gap:10px}
+    .rule-p{width:42px;height:42px;font-size:20px}
   }
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -277,36 +331,24 @@
   <section class="submit" id="submitCard" aria-labelledby="submitTitle">
     <div class="sub-cols"><div class="sub-form">
     <h2 id="submitTitle">All 25 done</h2>
-    <p class="sub-note" id="submitNote">Enter your period and name, then submit your results.</p>
+    <p class="sub-note" id="submitNote">Type your student code, then submit your results.</p>
 
-    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"
+    <iframe name="hidden_iframe" id="hidden_iframe" title="Sending" style="display:none;"
             onload="if(window.onHiddenFrameLoad)onHiddenFrameLoad()"></iframe>
 
-    <form action="https://docs.google.com/forms/d/e/1FAIpQLSe4_Gnrq1zyrttA3lSgrVBtMkaVaoMim31ByzoH-orxmfDB2A/formResponse"
+    <!-- the same Google Form as the other drills: student code, score, drill name -->
+    <form action="https://docs.google.com/forms/d/e/1FAIpQLScLjdoG75r1XORoNx4v6u-1TEzXcuQoJqQIvbbEmD_QlFFzmA/formResponse"
           method="POST" target="hidden_iframe" id="gform">
-      <div class="name-warning">
-        Read the box labels before you type. Your <b>LAST name</b> goes in the
-        <b>Last name</b> box and your <b>FIRST name</b> goes in the <b>First name</b> box.
-        Swapped names cannot be matched to the roster and count as missing.
-      </div>
+      <div class="name-warning">Type your <b>student code</b> carefully. Double-check it before you submit.</div>
       <div class="field">
-        <label for="studentPeriod"><span class="step-num">1</span><span class="big">Period</span></label>
-        <input type="number" id="studentPeriod" placeholder="e.g. 3" min="1" max="10" required>
+        <label for="studentCode"><span class="big">Student code</span></label>
+        <input type="text" id="studentCode" class="code-input" placeholder="Your code" autocomplete="off"
+               autocapitalize="characters" spellcheck="false" required>
       </div>
-      <div class="field">
-        <label for="lastName"><span class="step-num">2</span><span class="big">LAST name</span>
-          &nbsp;<em>&mdash; your family name, the one the roster is alphabetized by</em></label>
-        <input type="text" id="lastName" placeholder="Rodriguez" autocomplete="family-name" required>
-      </div>
-      <div class="field">
-        <label for="firstName"><span class="step-num">3</span><span class="big">FIRST name</span>
-          &nbsp;<em>&mdash; the name your teacher calls you by</em></label>
-        <input type="text" id="firstName" placeholder="Maria" autocomplete="given-name" required>
-      </div>
-      <div class="name-check" id="nameCheck"></div>
-      <input type="hidden" id="studentName" name="entry.1899284808" value="">
-      <input type="hidden" id="formScore" name="entry.1974610095" value="">
-      <button type="submit" class="submit-btn">Submit Results</button>
+      <input type="hidden" id="formCode"  name="entry.1999309314" value="">
+      <input type="hidden" id="formScore" name="entry.1276394101" value="">
+      <input type="hidden" id="formDrill" name="entry.582215829"  value="">
+      <button type="submit" class="submit-btn">Submit results</button>
     </form>
     <div id="formFeedback"></div>
     <div class="after-submit" id="afterSubmit">
@@ -320,6 +362,17 @@
     </div></div>
   </section>
 
+</div>
+
+<div class="rule-scrim" id="ruleScrim">
+  <div class="rule-card" id="ruleCard" role="dialog" aria-modal="true" aria-labelledby="ruleTitle" tabindex="-1">
+    <h2 id="ruleTitle">Stop guessing — use a divisibility rule</h2>
+    <p class="rule-sub" id="ruleSub"></p>
+    <div id="ruleRows"></div>
+    <p class="rule-foot" id="ruleFoot"></p>
+    <div class="rule-track"><div class="rule-fill" id="ruleFill"></div></div>
+    <button type="button" class="rule-btn" id="ruleBtn" disabled>Read the rule</button>
+  </div>
 </div>
 
 
@@ -381,7 +434,7 @@ const LCM_TRIPLES = [[12,18,30],[16,24,36],[18,27,45],[20,28,35],[24,36,40],[14,
 function pick(arr,k){ const a=arr.slice(), out=[]; for(let i=0;i<k;i++) out.push(a.splice(Math.floor(Math.random()*a.length),1)[0]); return out; }
 const LSEQ = pick(LCM_TRIPLES,10);   // every LCM problem uses three numbers
 function inLcm(){ return !!PLAN[idx] && PLAN[idx].type === "lcm"; }
-function curDone(){ return inLcm() ? LCM.done() : (!!tree && solved()); }
+function curDone(){ return inLcm() ? LCM.done() : (!!tree && solved() && !!cur.vocab && cur.vocab.done); }
 function buildSeq(){
   const out = [];
   SET.forEach(g=>{
@@ -418,7 +471,9 @@ function saveRecord(r){
   records.sort((a,b)=>a.idx-b.idx);
 }
 let idx = -1;
-let cur = {hints:0, mistakes:0};
+let cur = {hints:0, mistakes:0, tried:{}, strikes:{}, vocab:null};
+// true: a factor tree only earns its point if the vocabulary question is also right on the first try
+const VOCAB_COUNTS = true;
 const records = [];
 let submitted = false;
 let submittedAt = 0;
@@ -500,7 +555,7 @@ function inkPath(cx,cy,rx,ry,seed){
 /* ---------------- render ---------------- */
 const SVGNS = "http://www.w3.org/2000/svg";
 function render(focusSlot){
-  clearTimeout(hopTimer);
+  clearTimeout(hopTimer); clearTimeout(firstTimer);
   const disp = buildDisplay(tree);
   const {nodes, w, h} = layout(disp);
   svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
@@ -589,7 +644,7 @@ function render(focusSlot){
   }
   freshIds.clear();
 
-  if(solved() && !counted){ counted = true; stats.trees++; recordSolve(); }
+  if(solved() && !counted){ counted = true; stats.trees++; }   // recorded once the vocabulary question is answered
 
   renderFoot();
   renderTally();
@@ -605,7 +660,7 @@ function renderFoot(){
   footline.innerHTML =
     `<p class="msg" id="msg" role="status" aria-live="polite">${
       open>1 ? "Fill in the two branches. Tap any other number to work on that one instead."
-             : "Fill in the two branches." + (idx===0 && stats.splits===0 ? " Get each problem right the first time for it to count." : "")}</p>`;
+             : "Fill in the two branches." + (idx===0 && stats.splits===0 ? " Get each problem right the first time — the tree and the vocabulary question after it — for it to count." : "")}</p>`;
 }
 function setMsg(text, kind){
   const m = document.getElementById("msg");
@@ -630,13 +685,55 @@ function factorsOf(n){
 
 let hopTimer = null;
 let wrongTimer = null;
+let firstTimer = null;
 const MISS_NOTE = " <span class=\"missnote\">This one won’t count toward your score now, but finish it to keep going.</span>";
 function noteMiss(){ cur.mistakes++; }
+
+/* ---- first box: three different wrong numbers on the same branch bring up the divisibility rules ---- */
+const STRIKES = 3, RULE_SECONDS = 3;
+function isFirstBad(A, n){ return !factorsOf(n).includes(String(A)); }
+function firstStrike(node, A){            // returns true if the rule panel opened
+  const tried = cur.tried[node.id] || (cur.tried[node.id] = new Set());
+  if(tried.has(A)) return false;          // the same wrong number twice only counts once
+  tried.add(A);
+  cur.strikes[node.id] = (cur.strikes[node.id]||0) + 1;
+  if(cur.strikes[node.id] >= STRIKES){ cur.strikes[node.id] = 0; showRule(node.v); return true; }
+  return false;
+}
+function firstMsg(A, n){
+  if(A===1) return "1 doesn't break anything apart — the first box needs 2 or more.";
+  if(A===0) return `0 times anything is 0, so 0 can't make <b>${n}</b>.`;
+  if(A>=n)  return `Both branches have to be smaller than <b>${n}</b>.`;
+  return `<b>${A}</b> doesn't go into <b>${n}</b> evenly. Use a divisibility rule instead of guessing.`;
+}
+function firstWrong(A){
+  const [a] = slots(), node = find(selectedId);
+  if(!a || !node || ruleOpen) return;
+  a.classList.add("wrong"); shake(a);
+  const tried = cur.tried[node.id];
+  if(!(tried && tried.has(A))) noteMiss();
+  if(firstStrike(node, A)) return;
+  setMsg(firstMsg(A, node.v) + MISS_NOTE, "error");
+}
+// a number in the first box that isn't a factor: flag it now, or after a pause if it could still grow (1 → 13)
+function watchFirst(v, facs){
+  clearTimeout(firstTimer);
+  const couldGrow = facs.some(f => f.length > v.length && f.startsWith(v));
+  if(!couldGrow){ firstWrong(+v); return; }
+  firstTimer = setTimeout(()=>{
+    const a = document.getElementById("slot0");
+    if(a && a.value === v) firstWrong(+v);
+  }, 1500);
+}
+
 function flagWrong(A,B){
   const [a,b] = slots(), node = find(selectedId);
   if(!a || !b || !node) return;
   const key = A+"x"+B;
-  if(cur.lastWrong !== key){ cur.lastWrong = key; noteMiss(); }
+  const firstBad = isFirstBad(A, node.v);
+  const seen = firstBad && cur.tried[node.id] && cur.tried[node.id].has(A);
+  if(cur.lastWrong !== key){ cur.lastWrong = key; if(!seen) noteMiss(); }
+  if(firstBad && firstStrike(node, A)) return;     // only the first box counts toward the rule panel
   const extra = MISS_NOTE;
   if(A===1 || B===1){
     const bad = A===1 ? a : b; bad.classList.add("wrong"); shake(bad);
@@ -648,10 +745,12 @@ function flagWrong(A,B){
 function onType(e){
   const el = e.target;
   el.value = el.value.replace(/[^\d]/g,"");
+  if(ruleOpen){ el.value = ""; return; }
   el.classList.remove("wrong");
   clearTimeout(hopTimer);
   const [a,b] = slots(), node = find(selectedId);
   if(!a || !b || !node) return;
+  if(el === a) clearTimeout(firstTimer);
 
   // both boxes filled: the branch grows the moment the pair is right
   clearTimeout(wrongTimer);
@@ -672,7 +771,10 @@ function onType(e){
   const other = (el === a) ? b : a;
   if(other.value || !el.value) return;
   const v = el.value, facs = factorsOf(node.v);
-  if(!facs.includes(v)) return;                                  // not a factor — stay put
+  if(!facs.includes(v)){                                         // not a factor — stay put
+    if(el === a) watchFirst(v, facs);                            // the second box never counts toward the rule panel
+    return;
+  }
   const couldGrow = facs.some(f => f.length > v.length && f.startsWith(v));
   if(!couldGrow) other.focus();                                  // nothing longer works, hop now
   else hopTimer = setTimeout(()=>{                               // 24 might still be coming after 2
@@ -686,7 +788,12 @@ function onKey(e){
   clearTimeout(hopTimer);
   const [a,b] = slots();
   if(!a || !b) return;
+  if(ruleOpen) return;
   if(a.value && b.value) return check();
+  if(e.target === a && a.value){
+    const node = find(selectedId);
+    if(node && isFirstBad(+a.value, node.v)){ clearTimeout(firstTimer); firstWrong(+a.value); return; }
+  }
   const other = (e.target === a) ? b : a;   // Enter always hops to the other box
   other.focus(); other.select();
 }
@@ -752,16 +859,320 @@ function selectNode(id){
   render();
 }
 
+/* ---------------- divisibility-rule panel ---------------- */
+let ruleOpen = false, ruleTimer = null;
+const ruleScrim = document.getElementById("ruleScrim");
+function ruleRows(n){
+  const s = String(n), last = s.slice(-1), ds = s.split("").map(Number);
+  const sum = ds.reduce((x,y)=>x+y,0);
+  const tbl7 = "7, 14, 21, 28, 35, 42, 49, 56, 63";
+  let w7;
+  if(n < 70) w7 = `${n} ${n%7===0?"is":"is not"} in the 7s table`;
+  else { const r = n%70, m = n-r; w7 = `${n} − ${m} = ${r} → ${r} ${r%7===0?"is":"is not"} in the 7s table`; }
+  let alt = ds[0], at = String(ds[0]);
+  for(let i=1;i<ds.length;i++){ if(i%2){ alt -= ds[i]; at += " − "+ds[i]; } else { alt += ds[i]; at += " + "+ds[i]; } }
+  const all = [
+    {p:2,  rule:"The last digit is even: 0, 2, 4, 6 or 8.",
+           work:`${n} ends in ${last} → ${n%2===0?"even":"odd"}`, ok:n%2===0},
+    {p:3,  rule:"Add the digits. If the total is in the 3s times table, 3 goes in.",
+           work:`${ds.join(" + ")} = ${sum} → ${sum} ${n%3===0?"is":"is not"} in the 3s table`, ok:n%3===0},
+    {p:5,  rule:"The last digit is 0 or 5.",
+           work:`${n} ends in ${last}`, ok:n%5===0},
+    {p:7,  rule: n<70 ? `Check the 7s times table: ${tbl7}.`
+                      : `Take away a multiple of 70 (70, 140, 210, 280 …). If what's left is in the 7s table (${tbl7}), 7 goes in.`,
+           work:w7, ok:n%7===0},
+    {p:11, rule:"Take turns subtracting and adding the digits, left to right. If you get 0 or 11, 11 goes in.",
+           work:`${at} = ${alt}`, ok:n%11===0}
+  ];
+  const out = [];
+  for(const r of all){ out.push(r); if(r.ok) return {rows:out, p:r.p}; }
+  return {rows:out, p:null};
+}
+function showRule(n){
+  ruleOpen = true;
+  clearTimeout(hopTimer); clearTimeout(wrongTimer); clearTimeout(firstTimer); clearTimeout(ruleTimer);
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  const R = ruleRows(n);
+  el("ruleSub").innerHTML = `Typing 1, 2, 3, 4 … to see what sticks won't teach you anything. ` +
+    `Check <b>${n}</b> with these rules, in order. The first rule that works tells you a prime for the first box.`;
+  el("ruleRows").innerHTML = R.rows.map(r=>
+    `<div class="rule-row${r.ok?" works":""}"><div class="rule-p">${r.p}</div>` +
+    `<div class="rule-txt">${r.rule}<b>${r.work}</b></div>` +
+    `<div class="rule-mark ${r.ok?"y":"n"}">${r.ok?"✓":"✗"}</div></div>`).join("") +
+    (R.p ? "" : `<div class="rule-row next"><div class="rule-p">?</div><div class="rule-txt">None of the quick rules work for ${n}.` +
+      `<b>Try dividing by the next primes in order: 13, 17, 19</b></div><div class="rule-mark"></div></div>`);
+  el("ruleFoot").innerHTML = R.p
+    ? `<b>${R.p}</b> goes into <b>${n}</b>. Put ${R.p} in the first box, then work out what times ${R.p} makes ${n}.`
+    : `Divide ${n} by 13 first. If it doesn't come out even, try 17, then 19.`;
+  const btn = el("ruleBtn"), fill = el("ruleFill");
+  btn.disabled = true;
+  fill.style.transition = "none"; fill.style.width = "0%"; void fill.offsetWidth;
+  fill.style.transition = `width ${RULE_SECONDS}s linear`; fill.style.width = "100%";
+  ruleScrim.classList.add("open");
+  document.querySelector(".wrap").inert = true;
+  el("ruleCard").focus();
+  const t0 = Date.now();
+  (function tick(){
+    const left = Math.ceil((RULE_SECONDS*1000 - (Date.now()-t0)) / 1000);
+    if(left > 0){ btn.textContent = `Read the rule — back to the tree in ${left}`; ruleTimer = setTimeout(tick, 200); }
+    else { btn.disabled = false; btn.textContent = "Got it — back to the tree"; btn.focus(); }
+  })();
+}
+function closeRule(){
+  if(!ruleOpen || el("ruleBtn").disabled) return;
+  ruleOpen = false;
+  ruleScrim.classList.remove("open");
+  document.querySelector(".wrap").inert = false;
+  const [a,b] = slots(), node = find(selectedId);
+  if(b){ b.value = ""; b.classList.remove("wrong"); }
+  if(a){ a.value = ""; a.classList.remove("wrong"); a.focus(); }
+  if(node) setMsg(`Use the rule on <b>${node.v}</b>: check 2, then 3, then 5, then 7. Type the first prime that works.`, "hint");
+}
+document.getElementById("ruleBtn").addEventListener("click", closeRule);
+// while the panel is up, no key gets past it (and nothing closes it before the countdown ends)
+document.addEventListener("keydown", e=>{
+  if(!ruleOpen) return;
+  if(e.target === el("ruleBtn") && !el("ruleBtn").disabled && (e.key==="Enter" || e.key===" ")) return;
+  if(e.key === "Tab"){ e.preventDefault(); return; }
+  if(e.key === "Escape" || e.key === "Enter" || e.key === " " || e.key.length === 1){ e.preventDefault(); e.stopImmediatePropagation(); }
+}, true);
+
+/* ---------------- vocabulary check (after each tree) ---------------- */
+const X = " × ";
+const supK = k => k>1 ? `<sup>${k}</sup>` : "";
+function pfParts(n){
+  const fs = []; let x = n;
+  for(let p=2;p*p<=x;p++) while(x%p===0){ fs.push(p); x/=p; }
+  if(x>1) fs.push(x);
+  fs.sort((a,b)=>a-b);
+  const g = [];
+  fs.forEach(v=>{ const l = g[g.length-1]; if(l && l.p===v) l.k++; else g.push({p:v,k:1}); });
+  return {fs, g};
+}
+const expHTML = g => g.map(o=>o.p+supK(o.k)).join(X);
+const andList = a => a.length===1 ? String(a[0]) : a.slice(0,-1).join(", ") + " and " + a[a.length-1];
+const pickOne = a => a[Math.floor(Math.random()*a.length)];
+function compositePair(n){
+  let best = null;
+  for(let d=2; d*d<=n; d++){
+    if(n%d) continue;
+    const e = n/d;
+    if(!isPrime(d) && !isPrime(e)) return [d,e];    // both composite is the strongest trap (10 × 25)
+    if(!best && (!isPrime(d) || !isPrime(e))) best = [d,e];
+  }
+  return best;
+}
+function notPrimeText(nums){
+  const c = nums.filter(v=>!isPrime(v));
+  return c.length===1 ? `${c[0]} is not prime` : `${andList(c)} are not prime`;
+}
+
+function vqFactorization(n, P){
+  const {fs, g} = P, rep = g.some(o=>o.k>1), product = fs.join(X);
+  const d = [];
+  const pair = compositePair(n);
+  if(pair) d.push({html:pair.join(X), why:`Those multiply to ${n}, but ${notPrimeText(pair)}. A factor pair is only the first branch of the tree.`});
+  if(fs.length >= 3){
+    for(let i=0;i<fs.length-1;i++){
+      const m = fs.slice(0,i).concat([fs[i]*fs[i+1]], fs.slice(i+2)).sort((a,b)=>a-b);
+      const h = m.join(X);
+      if(!pair || h !== pair.join(X)){ d.push({html:h, why:`${fs[i]*fs[i+1]} is not prime — it still breaks down into ${fs[i]} × ${fs[i+1]}.`}); break; }
+    }
+  }
+  const sum = fs.reduce((x,y)=>x+y,0);
+  d.push({html:fs.join(" + "), why:`Factorization means multiplying. ${fs.join(" + ")} = ${sum}, not ${n}.`});
+  const distinct = g.map(o=>o.p);
+  if(rep) d.push({html:distinct.join(", "), why:`Those are the prime factors, but they only multiply to ${distinct.reduce((x,y)=>x*y,1)}. The prime factorization has to multiply back to ${n}, so every repeat counts.`});
+  else    d.push({html:distinct.join(", "), why:`That's a list of the prime factors. The prime factorization is written as a multiplication: ${product}.`});
+  d.push({html:"1 × "+product, why:"1 is not prime, so it doesn't belong in a prime factorization."});
+  return {
+    q: pickOne([`Write the prime factorization of <b>${n}</b>.`,
+                `Which shows <b>${n}</b> as a product of primes?`,
+                `Which is the prime factorization of <b>${n}</b>?`]),
+    right:{html:product, why:`Every number is prime and they multiply back to ${n}.` + (rep ? ` Written with exponents, ${expHTML(g)} means the same thing.` : "")},
+    d
+  };
+}
+function vqExponent(n, P){
+  const {fs, g} = P;
+  const reps = g.filter(o=>o.k>1), rep = pickOne(reps);
+  const swap = f => g.map(o=> o===rep ? f(o) : o.p+supK(o.k)).join(X);
+  const longhand = Array(rep.k).fill(rep.p).join(X);
+  const d = [];
+  d.push({html:fs.join(X), why:`That is the prime factorization, but it doesn't use exponents. Repeated factors get written as a power: ${longhand} = ${rep.p}<sup>${rep.k}</sup>.`});
+  if(rep.p !== rep.k){
+    d.push({html:swap(o=>o.p+X+o.k), why:`The small number isn't a factor. ${rep.p}<sup>${rep.k}</sup> means ${longhand}, not ${rep.p} × ${rep.k}.`});
+    d.push({html:swap(o=>o.k+"<sup>"+o.p+"</sup>"), why:`The base and exponent got switched. ${rep.k}<sup>${rep.p}</sup> means ${rep.p} copies of ${rep.k}, but you have ${rep.k} copies of ${rep.p}.`});
+  }
+  [rep.k+1, rep.k-1].forEach(kk=>
+    d.push({html:swap(o=>o.p+supK(kk)), why:`Count the ${rep.p}s in your tree again — there are ${rep.k}, so the exponent is ${rep.k}.`}));
+  return {
+    q: pickOne([`Write <b>${n}</b> using exponents.`,
+                `Write the prime factorization of <b>${n}</b> in exponent form.`,
+                `Which shows the prime factorization of <b>${n}</b> using exponents?`]),
+    right:{html:expHTML(g), why:`Repeated primes are written as a power: ${longhand} = ${rep.p}<sup>${rep.k}</sup>.`},
+    d
+  };
+}
+function vqPrimeFactors(n, P){
+  const {g} = P, distinct = g.map(o=>o.p);
+  const d = [];
+  const facs = []; for(let i=1;i<=n;i++) if(n%i===0) facs.push(i);
+  if(facs.length <= 10) d.push({html:facs.join(", "), why:`That's every factor of ${n}. Prime factors are only the factors that are prime.`});
+  const pair = compositePair(n);
+  if(pair) d.push({html:andList(pair), why:`Those multiply to ${n}, but ${notPrimeText(pair)}.`});
+  let q = 2; while(n%q===0 || !isPrime(q)) q++;
+  d.push({html:andList(distinct.concat(q).sort((a,b)=>a-b)), why:`${q} is prime, but it doesn't go into ${n}.`});
+  d.push({html:andList([1].concat(distinct)), why:"1 is not prime, so it is never a prime factor."});
+  if(distinct.length >= 2){
+    const drop = distinct[distinct.length-1];
+    d.push({html:andList(distinct.slice(0,-1)), why:`${drop} is prime and it goes into ${n}, so it belongs in the list too.`});
+  } else {
+    const p = distinct[0];
+    d.push({html:andList([p, p*p]), why:`${p*p} goes into ${n}, but ${p*p} is not prime.`});
+  }
+  return {
+    q: pickOne([`What are the prime factors of <b>${n}</b>?`,
+                `Which list shows only the prime factors of <b>${n}</b>?`]),
+    right:{html:andList(distinct), why:`These are the primes circled in your tree. Each one is listed once, even if it repeats.`},
+    d
+  };
+}
+function vqWhyNot(n, P){
+  const {fs, g} = P, rep = g.some(o=>o.k>1);
+  const p = fs[0], c = n/p, cP = pfParts(c);
+  const d = [
+    {html:`${p} is not prime`, why:`${p} is prime — its only factors are 1 and ${p}.`},
+    {html:`${p} × ${c} doesn't equal ${n}`, why:`It does: ${p} × ${c} = ${n}. The problem is one of the numbers.`},
+    rep ? {html:"It has to be written with exponents", why:`Exponents are optional — they're a shortcut. ${fs.join(X)} is a correct prime factorization too.`}
+        : {html:"The numbers should be added, not multiplied", why:"A factorization always multiplies."}
+  ];
+  return {
+    q: `A student wrote <b>${n} = ${p} × ${c}</b> as the prime factorization. Why is that <b>not</b> the prime factorization?`,
+    right:{html:`${c} is not prime`, why:`${c} still breaks down: ${c} = ${cP.fs.join(X)}. A prime factorization uses only primes.`},
+    d
+  };
+}
+// base / exponent questions need a power like 5³ where the two numbers differ (2² would make "the 2 and the 2")
+const clearPowers = g => g.filter(o=>o.k>1 && o.p!==o.k);
+function vqBase(n, P){
+  const {g} = P, rep = pickOne(clearPowers(g));
+  return {
+    q: `In <b>${n} = ${expHTML(g)}</b>, what are the <b>${rep.p}</b> and the small <b>${rep.k}</b> called?`,
+    right:{html:`${rep.p} is the base, ${rep.k} is the exponent`, why:`The base is the factor being repeated. The exponent is the small raised number that says how many times.`},
+    d:[
+      {html:`${rep.p} is the exponent, ${rep.k} is the base`, why:"Switched. The big number on the line is the base; the small raised number is the exponent."},
+      {html:`${rep.p} is the product, ${rep.k} is the factor`, why:`The product is the answer to a multiplication — here that's ${n}.`},
+      {html:`${rep.p} is the quotient, ${rep.k} is the multiple`, why:"A quotient is the answer to a division. The words for a power are base and exponent."}
+    ]
+  };
+}
+function vqMeaning(n, P){
+  const {g} = P, rep = pickOne(clearPowers(g)), {p, k} = rep;
+  const longhand = Array(k).fill(p).join(X);
+  const last = (isPrime(k) && n%k===0)
+    ? {html:`Divide ${p} by ${k}`, why:"An exponent never means dividing. It counts repeated factors."}
+    : {html:`${k} is one of the prime factors of ${n}`, why:`${k} doesn't appear in the tree. It only counts how many ${p}s there are.`};
+  return {
+    q: `In <b>${n} = ${expHTML(g)}</b>, what does the small <b>${k}</b> on the ${p} mean?`,
+    right:{html:`Use ${p} as a factor ${k} times: ${longhand}`, why:`An exponent tells how many times the base is used as a factor. ${p}<sup>${k}</sup> = ${longhand} = ${p**k}.`},
+    d:[
+      {html:`Multiply ${p} by ${k}: ${p} × ${k}`, why:`${p} × ${k} = ${p*k}, but ${p}<sup>${k}</sup> = ${longhand} = ${p**k}.`},
+      {html:`Add ${k} ${p}s: ${Array(k).fill(p).join(" + ")}`, why:"Exponents mean multiplying the same factor, not adding it."},
+      last
+    ]
+  };
+}
+const VQ = {pf:vqFactorization, exp:vqExponent, pfs:vqPrimeFactors, why:vqWhyNot, base:vqBase, mean:vqMeaning};
+// a shuffled deck so every kind of question comes up across the set, weighted toward the two most-asked phrasings
+const VDECK_SRC = ["pf","pf","exp","exp","pfs","pfs","why","why","base","mean"];
+let vDeck = [], lastVType = null;
+function nextVType(valid){
+  for(let pass=0; pass<2; pass++){
+    if(!vDeck.length) vDeck = shuffle(VDECK_SRC.slice());
+    let i = vDeck.findIndex(t=>valid.includes(t) && t!==lastVType);
+    if(i < 0) i = vDeck.findIndex(t=>valid.includes(t));
+    if(i >= 0){ lastVType = vDeck.splice(i,1)[0]; return lastVType; }
+    vDeck = [];
+  }
+  lastVType = valid.find(t=>t!==lastVType) || valid[0];
+  return lastVType;
+}
+function makeVocab(n){
+  const P = pfParts(n), rep = P.g.some(o=>o.k>1);
+  const valid = ["pf","pfs"];
+  if(rep) valid.push("exp");
+  if(clearPowers(P.g).length) valid.push("base","mean");
+  if(P.fs.length >= 3) valid.push("why");
+  const type = nextVType(valid);
+  const Q = VQ[type](n, P);
+  const seen = new Set([Q.right.html]), ds = [];
+  shuffle(Q.d.slice()).forEach(o=>{ if(ds.length<3 && !seen.has(o.html)){ seen.add(o.html); ds.push(o); } });
+  const opts = shuffle([{...Q.right, ok:true}].concat(ds.map(o=>({...o, ok:false}))));
+  return {type, q:Q.q, opts, misses:0, done:false, msg:"", P, shown:false};
+}
+function answerVocab(i){
+  const V = cur.vocab;
+  if(!V || V.done || ruleOpen) return;
+  const o = V.opts[i];
+  if(!o || o.tried) return;
+  o.tried = true;
+  if(o.ok){
+    V.done = true; V.msg = o.why;
+    recordSolve();
+    renderDone(); renderProgress();
+    nextBtn.focus({preventScroll:true});
+  } else {
+    V.misses++;
+    V.msg = "Not that one. " + o.why + (VOCAB_COUNTS && V.misses===1 ? " This problem won’t count toward your score now — pick again to keep going." : " Pick again.");
+    renderVocab();
+  }
+}
+function renderVocab(){
+  const V = cur.vocab;
+  footline.innerHTML =
+    `<div class="vq" id="vq" tabindex="-1" role="group" aria-labelledby="vqQ">
+       <div class="vq-tag">Vocabulary check</div>
+       <p class="vq-q" id="vqQ">${V.q}</p>
+       <div class="vq-opts">${V.opts.map((o,i)=>
+         `<button type="button" class="vq-opt${o.tried?" no":""}" data-i="${i}"${o.tried?" disabled":""}>` +
+         `<span class="k">${"ABCD"[i]}</span><span>${o.html}</span></button>`).join("")}</div>
+       <p class="vq-why${V.msg?" error":""}" role="status" aria-live="polite">${V.msg || "Tap an answer, or press A, B, C or D."}</p>
+     </div>`;
+  footline.querySelectorAll(".vq-opt").forEach(b=>b.addEventListener("click", ()=>answerVocab(+b.dataset.i)));
+  if(!V.shown){
+    V.shown = true;
+    const box = el("vq");
+    box.focus({preventScroll:true});
+    try{ footline.scrollIntoView({block:"nearest", behavior: reduce ? "auto" : "smooth"}); }catch(e){}
+  }
+}
+document.addEventListener("keydown", e=>{
+  if(ruleOpen || document.body.classList.contains("oncard") || inLcm()) return;
+  if(!tree || !solved() || !cur.vocab || cur.vocab.done) return;
+  if(e.target && e.target.tagName === "INPUT") return;
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key.toLowerCase();
+  let i = "abcd".indexOf(k); if(i < 0) i = "1234".indexOf(k);
+  if(i < 0 || k.length !== 1) return;
+  e.preventDefault();
+  answerVocab(i);
+});
+
 /* ---------------- finished ---------------- */
 function renderDone(){
-  const fs = leaves().map(n=>n.v).sort((a,b)=>a-b);
-  const flat = fs.map(v=>`<span class="p">${v}</span>`).join(" × ");
-  const groups = [];
-  fs.forEach(v=>{ const last = groups[groups.length-1]; if(last && last.p===v) last.k++; else groups.push({p:v,k:1}); });
-  const exp = groups.map(g=>`<span class="p">${g.p}</span>${g.k>1?`<sup>${g.k}</sup>`:""}`).join(" × ");
-  const showExp = groups.some(g=>g.k>1);
+  if(!cur.vocab) cur.vocab = makeVocab(tree.v);
+  const V = cur.vocab;
+  if(!V.done){ renderVocab(); return; }
+  const {fs, g} = V.P, rep = g.some(o=>o.k>1);
+  const blue = v => `<span class="p">${v}</span>`;
   footline.innerHTML =
-    `<p class="result">${tree.v} = ${flat}${showExp?`<span class="exp">= ${exp}</span>`:""}</p>
+    `<p class="vq-ok">✓ Right. ${V.msg}</p>
+     <div class="vsum">
+       <div><span>Prime factorization</span><b>${tree.v} = ${fs.map(blue).join(X)}</b></div>
+       ${rep ? `<div><span>Using exponents</span><b>${g.map(o=>blue(o.p)+supK(o.k)).join(X)}</b></div>` : ""}
+       <div><span>Prime factors</span><b>${andList(g.map(o=>blue(o.p)))}</b></div>
+     </div>
      <p class="msg next">${idx >= TOTAL-1
         ? "That was the last one. Press Enter or “Turn in my work” to submit."
         : nextMsg()}</p>`;
@@ -771,7 +1182,7 @@ function renderDone(){
 function start(n){
   uid = 1; tree = mk(n); selectedId = tree.id;
   freshIds.clear(); hintStage = {}; stats.splits = 0; counted = false; focusNext = false;
-  cur = {hints:0, mistakes:0};
+  cur = {hints:0, mistakes:0, tried:{}, strikes:{}, vocab:null};
   render();
 }
 function factorText(){
@@ -784,9 +1195,11 @@ function factorText(){
   };
 }
 function recordSolve(){
-  const clean = cur.hints===0 && cur.mistakes===0;
+  const vm = cur.vocab ? cur.vocab.misses : 0;
+  const clean = cur.hints===0 && cur.mistakes===0 && (!VOCAB_COUNTS || vm===0);
   const f = factorText();
-  saveRecord({n:tree.v, label:PLAN[idx].label, html:f.html, text:f.text, clean, hints:cur.hints, mistakes:cur.mistakes});
+  saveRecord({n:tree.v, label:PLAN[idx].label, html:f.html, text:f.text, clean, hints:cur.hints, mistakes:cur.mistakes,
+              vocab:true, vocabMiss:vm, vocabType:cur.vocab ? cur.vocab.type : ""});
 }
 function nextMsg(){
   const nx = PLAN[idx+1];
@@ -839,6 +1252,7 @@ nextBtn.addEventListener("click", goNext);
 // once a tree is finished, Enter moves on
 document.addEventListener("keydown", e=>{
   if(e.key !== "Enter") return;
+  if(ruleOpen) return;
   if(document.body.classList.contains("oncard")) return;
   if(e.target.classList && e.target.classList.contains("slot")) return;
   if(e.target === nextBtn) return;            // the button handles its own click
@@ -1125,7 +1539,17 @@ function breakdown(){
   return groups.map(g=>{
     const r = records.filter(x=>x.label===g.label);
     return `${g.label} ${r.filter(x=>x.clean).length}/${g.per} points, ${r.length} done`;
-  }).join("; ");
+  }).join("; ") + `; Vocab ${vocabRight()}/${vocabDone()} right first try`;
+}
+function vocabDone(){ return records.filter(r=>r.vocab).length; }
+function vocabRight(){ return records.filter(r=>r.vocab && !r.vocabMiss).length; }
+function creditNote(r){
+  if(r.clean) return "✓ counts";
+  const why = [];
+  if(r.mistakes) why.push(r.mistakes + " miss" + (r.mistakes>1?"es":""));
+  if(r.vocabMiss) why.push("vocab question");
+  if(r.hints) why.push("hint");
+  return "no credit (" + why.join(", ") + ")";
 }
 
 function showSubmitCard(){
@@ -1134,8 +1558,8 @@ function showSubmitCard(){
   progText.innerHTML = complete ? `All <b>${TOTAL}</b> problems finished` : `<b>${n}</b> of ${TOTAL} finished`;
   el("submitTitle").textContent = complete ? "All 25 done" : "Your work so far";
   el("submitNote").textContent = complete
-    ? "Enter your period and name, then submit your results."
-    : "Enter your period and name to submit what you have so far. Nothing is lost by doing this — you can go back afterwards, keep going, and send it again.";
+    ? "Type your student code, then submit your results."
+    : "Type your student code to submit what you have so far. Nothing is lost by doing this — you can go back afterwards, keep going, and send it again.";
   el("afterSubmit").style.display = complete ? "none" : "";
   // turning in early doesn't close the drill: if they get further, the form comes back
   const more = submitted && n > submittedAt;
@@ -1147,15 +1571,19 @@ function showSubmitCard(){
   }
   el("recap").innerHTML =
     `<div>Points<b>${cleanCount()}/${POINTS}</b></div>`+
-    `<div>Finished<b>${records.length}/${TOTAL}</b></div>`;
+    `<div>Finished<b>${records.length}/${TOTAL}</b></div>`+
+    `<div>Vocab, first try<b>${vocabRight()}/${vocabDone()}</b></div>`;
   el("workLog").innerHTML = !n ? '<p class="sub-note" style="margin-top:14px">Nothing finished yet.</p>' : '<div class="log">' + records.map((r,i)=>
     `<div class="logrow"><span class="logn">${r.idx+1}.</span>`+
     `<span class="logq">${r.n} = ${r.html}</span>`+
-    `<span class="logh${r.clean?" clean":""}">${r.clean?"✓ counts":"no credit ("+r.mistakes+" miss"+(r.mistakes>1?"es":"")+")"}</span></div>`
+    `<span class="logh${r.clean?" clean":""}">${creditNote(r)}</span></div>`
   ).join("") + "</div>";
   el("formScore").value = points();
   try{ window.scrollTo(0,0); }catch(e){}
-  if(!submitted || more) setTimeout(()=>el("studentPeriod").focus(), 50);
+  if(!submitted || more) setTimeout(()=>{
+    const c = el("studentCode");
+    if(c.value) document.querySelector("#gform .submit-btn").focus(); else c.focus();
+  }, 50);
 }
 function keepGoing(){
   document.body.classList.remove("oncard");
@@ -1168,35 +1596,29 @@ el("keepBtn").addEventListener("click", keepGoing);
 el("turnInBtn").addEventListener("click", showSubmitCard);
 
 function showSubmittedMessage(){
-  el("formFeedback").innerHTML = '<span style="color:#38a169;">Successfully submitted. ' +
+  el("formFeedback").innerHTML = '<span style="color:#38a169;">Submitted. Your teacher has your results. ' +
     (records.length >= TOTAL ? 'You can close this page.' : 'You can close this page, or go back and keep going.') + '</span>';
   el("gform").style.display = "none";
 }
 window.onHiddenFrameLoad = function(){ if(submitted) showSubmittedMessage(); };
 
-// the two names, read back before anything is sent
-function nameCheck(){
-  const ln = el("lastName").value.trim(), fn = el("firstName").value.trim();
-  const row = (tag,val)=>`<div class="row"><span class="tag">${tag}</span><span class="val${val?"":" empty"}">${val?esc(val):"\u2014"}</span></div>`;
-  el("nameCheck").innerHTML =
-    '<div class="checkhead">This is what will be sent \u2014 check it is the right way round:</div>' +
-    row("Last name", ln) + row("First name", fn) + row("Roll call", (ln && fn) ? ln + ", " + fn : "");
-}
-el("lastName").addEventListener("input", nameCheck);
-el("firstName").addEventListener("input", nameCheck);
-nameCheck();
+// the student code is remembered on this device, like the other drills
+const CODE_KEY = "prime-factorization-student-code";
+try{ el("studentCode").value = localStorage.getItem(CODE_KEY) || ""; }catch(e){}
+el("studentCode").addEventListener("input", e=>{
+  const v = e.target.value.replace(/\s+/g,"");
+  if(v !== e.target.value) e.target.value = v;
+  try{ localStorage.setItem(CODE_KEY, v.toUpperCase()); }catch(err){}
+});
 
 el("gform").addEventListener("submit", ()=>{
-  const ln = el("lastName").value.trim(), fn = el("firstName").value.trim();
-  el("studentName").value =
-    "Period " + el("studentPeriod").value.trim() +
-    " \u2014 " + ln +
-    " \u2014 " + fn +
-    " \u2014 " + points() + "/" + POINTS + " points (right the first time)" +
-    " \u2014 " + records.length + "/" + TOTAL + " finished" +
-    " \u2014 " + DRILL_NAME +
-    " (" + breakdown() + ")";
-  el("formScore").value = points();
+  const code = el("studentCode").value.trim().toUpperCase();
+  el("studentCode").value = code;
+  try{ localStorage.setItem(CODE_KEY, code); }catch(e){}
+  el("formCode").value  = code;
+  el("formScore").value = String(points());   // 1 point per problem done right the first time
+  el("formDrill").value = DRILL_NAME;
+  el("formFeedback").textContent = "Sending…";
   submitted = true;
   submittedAt = records.length;
 });
@@ -1220,7 +1642,10 @@ if(PREVIEW){
   document.querySelector("header").after(bar);
   const solveCurrent = ()=>{
     if(inLcm()) LCM.autoSolve();
-    else { let guard = 0; while(!solved() && guard++ < 40){ const v = find(selectedId).v, f = smallestFactor(v); commit(f, v/f); } }
+    else {
+      let guard = 0; while(!solved() && guard++ < 40){ const v = find(selectedId).v, f = smallestFactor(v); commit(f, v/f); }
+      if(cur.vocab && !cur.vocab.done) answerVocab(cur.vocab.opts.findIndex(o=>o.ok));
+    }
   };
   window.pvUpdate = ()=>{
     bar.querySelectorAll(".pv-q").forEach(b=>{
